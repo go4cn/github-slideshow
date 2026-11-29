@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -23,17 +23,7 @@ jobs:
           bundler-cache: false
 
       - name: Install dependencies
-        run: bundle update --all
-
-      - name: Capture resolved lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gemfile-lock
-          path: |
-            Gemfile.lock
-            Gemfile
-          if-no-files-found: error
+        run: bundle install
 
       - name: Build site
         run: bundle exec jekyll build --baseurl "."
