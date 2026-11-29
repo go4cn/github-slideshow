@@ -1,5 +1,7 @@
 source "https://rubygems.org"
 
-gem 'github-pages', '>= 201'
-gem 'html-proofer', '>= 3.13.0'
+ruby '>= 3.2', '< 3.5'
+
+gem 'github-pages', '~> 233'
+gem 'html-proofer', '~> 5.2'
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw]
