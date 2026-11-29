@@ -19,10 +19,11 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
+          bundler: "2.6.9"
           bundler-cache: false
 
       - name: Install dependencies
-        run: bundle install
+        run: bundle update --all
 
       - name: Capture resolved lockfile
         if: always()
